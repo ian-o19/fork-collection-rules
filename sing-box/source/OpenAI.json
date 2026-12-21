@@ -1,0 +1,69 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "api-iam.intercom.io",
+        "api.statsig.com",
+        "challenges.cloudflare.com",
+        "chatgpt.livekit.cloud",
+        "host.livekit.cloud",
+        "o33249.ingest.sentry.io",
+        "openai.com.cdn.cloudflare.net",
+        "openaiapi-site.azureedge.net",
+        "openaicomproductionae4b.blob.core.windows.net",
+        "production-openaicom-storage.azureedge.net",
+        "turn.livekit.cloud"
+      ]
+    },
+    {
+      "domain_suffix": [
+        "chat.com",
+        "chatgpt.com",
+        "livekit.cloud",
+        "oaistatic.com",
+        "oaiusercontent.com",
+        "openai.com",
+        "sora.com"
+      ]
+    },
+    {
+      "domain_keyword": [
+        "openaiapi",
+        "openaicom"
+      ]
+    },
+    {
+      "type": "logical",
+      "mode": "and",
+      "rules": [
+        {
+          "domain_keyword": [
+            "openaicom-api-"
+          ]
+        },
+        {
+          "domain_suffix": [
+            "azurefd.net"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "logical",
+      "mode": "and",
+      "rules": [
+        {
+          "domain_keyword": [
+            "chatgpt-async-webps-prod-"
+          ]
+        },
+        {
+          "domain_suffix": [
+            "webpubsub.azure.com"
+          ]
+        }
+      ]
+    }
+  ]
+}
