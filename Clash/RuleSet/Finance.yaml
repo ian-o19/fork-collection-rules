@@ -1,0 +1,33 @@
+payload:
+  # > American Express
+  - DOMAIN-SUFFIX,americanexpress.com
+  - DOMAIN-SUFFIX,amex.com
+  - DOMAIN-SUFFIX,amextravel.com
+  - DOMAIN-SUFFIX,aexp.com
+  - DOMAIN-SUFFIX,aexp-static.com
+  - DOMAIN-SUFFIX,membershiprewards.com
+
+  # > Chase
+  - DOMAIN-SUFFIX,chase.com
+  - DOMAIN-SUFFIX,chasecdn.com
+  - DOMAIN-SUFFIX,chasepay.com
+  - DOMAIN-SUFFIX,jpmorganchase.com
+  - DOMAIN-SUFFIX,jpmorgan.com
+
+  # > PayPal
+  - DOMAIN-SUFFIX,paypal.com
+  - DOMAIN-SUFFIX,paypal.me
+  - DOMAIN-SUFFIX,paypal-mktg.com
+  - DOMAIN-SUFFIX,paypalobjects.com
+
+  # > IBKR
+  - DOMAIN-SUFFIX,interactivebrokers.com
+  - DOMAIN-SUFFIX,ibkr.com
+  - DOMAIN-SUFFIX,ibllc.com
+
+  # > N26
+  - DOMAIN-SUFFIX,n26.com
+  - DOMAIN-SUFFIX,tech26.de
+
+  # > bonify
+  - DOMAIN-SUFFIX,bonify.de

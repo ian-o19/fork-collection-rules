@@ -1,0 +1,210 @@
+payload:
+  ## GenAI
+  # Apple Intelligence
+  # https://support.apple.com/zh-cn/101555
+  # 搜索服务，包括 Siri、聚焦、查询、Safari 浏览器、新闻、信息和音乐
+  - DOMAIN-SUFFIX,smoot.apple.com
+  # Apple 智能扩展
+  - DOMAIN,apple-relay.apple.com
+  # 私有云计算
+  - DOMAIN,apple-relay.cloudflare.com
+  - DOMAIN,apple-relay.fastly-edge.com
+  - DOMAIN,cp4.cloudflare.com
+  # Siri 和听写请求
+  - DOMAIN,guzzoni.apple.com
+  # Apple 定位与系统服务域名
+  - DOMAIN,gspe1-ssl.ls.apple.com
+  # CloudKit 内容，包括 XProtect 更新和语音控制资源
+  - DOMAIN-SUFFIX,gateway.icloud.com
+
+  # Anthropic
+  # > Claude
+  # https://code.claude.com/docs/en/network-config
+  # https://code.claude.com/docs/en/desktop
+  # 核心域名（DOMAIN-SUFFIX 已覆盖所有 *.anthropic.com 子域名）
+  - DOMAIN-SUFFIX,ant.dev
+  - DOMAIN-SUFFIX,antspace.dev
+  - DOMAIN-SUFFIX,anthropic.com
+  - DOMAIN-SUFFIX,anthropic.team
+  - DOMAIN-SUFFIX,claude.ai
+  - DOMAIN-SUFFIX,claude.app
+  - DOMAIN-SUFFIX,claude.com
+  - DOMAIN-SUFFIX,claude.dev
+  - DOMAIN-SUFFIX,claude.new
+  - DOMAIN-SUFFIX,claude.site
+  - DOMAIN-SUFFIX,clau.de
+  - DOMAIN-SUFFIX,claudepages.dev
+  - DOMAIN-SUFFIX,claudestudio.com
+  - DOMAIN-SUFFIX,claudeacademy.com
+  - DOMAIN-SUFFIX,claudemcpclient.com
+  - DOMAIN-SUFFIX,claudemcpcontent.com
+  - DOMAIN-SUFFIX,claudeusercontent.com
+
+  # CDN 和静态资源
+  - DOMAIN,servd-anthropic-website.b-cdn.net
+  - DOMAIN,anthropic.com.cdn.cloudflare.net
+
+  # 认证 / 内容
+  - DOMAIN-SUFFIX,hcaptcha.com
+  - DOMAIN-SUFFIX,withpersona.com
+  - DOMAIN,anthropic.auth0.com
+  - DOMAIN,anthropic-com.ghost.io
+
+  # 实时语音
+  - DOMAIN-SUFFIX,livekit.cloud
+
+  # 监控和遥测
+  - DOMAIN-SUFFIX,segment.com
+  - DOMAIN-SUFFIX,segment.io
+  - DOMAIN-SUFFIX,sentry.io
+  - DOMAIN-SUFFIX,statsigapi.net
+  - DOMAIN,browser-intake-us5-datadoghq.com
+  - DOMAIN-KEYWORD,datadog
+  - DOMAIN-KEYWORD,sift
+
+  # 客服 / 第三方 widget
+  - DOMAIN-SUFFIX,customer.io
+  - DOMAIN-SUFFIX,intercom.io
+  - DOMAIN-SUFFIX,intercomcdn.com
+  - DOMAIN,cdn.usefathom.com
+
+  # IP 段 / ASN 兜底
+  # https://platform.claude.com/docs/en/api/ip-addresses
+  - IP-CIDR,153.61.224.0/22,no-resolve
+  - IP-CIDR,160.79.104.0/23,no-resolve
+  - IP-CIDR6,2607:6bc0::/48,no-resolve
+  - IP-ASN,399358,no-resolve
+
+  # 兜底规则（geosite + keyword 通配）
+  # 除了上面的具体规则，还可以加上以下基于分类和关键词的通配兜底规则，进一步提高漏配域名时的覆盖率：
+  # geosite:anthropic
+  # keyword:datadog
+  # keyword:sentry
+  # keyword:sift
+  # geosite:category-ntp
+
+  # OpenAI
+  # > ChatGPT
+  # https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps
+  - AND,((DOMAIN-KEYWORD,openaicom-api-),(DOMAIN-SUFFIX,azurefd.net))
+  - AND,((DOMAIN-KEYWORD,chatgpt-async-webps-prod-),(DOMAIN-SUFFIX,webpubsub.azure.com))
+  - DOMAIN,chatgpt.livekit.cloud
+  - DOMAIN,host.livekit.cloud
+  - DOMAIN,turn.livekit.cloud
+  - DOMAIN-SUFFIX,chat.com
+  - DOMAIN-SUFFIX,chatgpt.com
+  - DOMAIN-SUFFIX,livekit.cloud
+  - DOMAIN-SUFFIX,oaistatic.com
+  - DOMAIN-SUFFIX,oaiusercontent.com
+  - DOMAIN-SUFFIX,openai.com
+  - DOMAIN-SUFFIX,sora.com
+  - DOMAIN,api.statsig.com
+  - DOMAIN,api-iam.intercom.io
+  - DOMAIN,challenges.cloudflare.com
+  - DOMAIN,o33249.ingest.sentry.io
+  - DOMAIN,openai.com.cdn.cloudflare.net
+  - DOMAIN,openaiapi-site.azureedge.net
+  - DOMAIN,production-openaicom-storage.azureedge.net
+  - DOMAIN,openaicomproductionae4b.blob.core.windows.net
+  - DOMAIN-KEYWORD,openaiapi
+  - DOMAIN-KEYWORD,openaicom
+
+  # OpenAI 补充
+  - DOMAIN-SUFFIX,oaistatsig.com
+  - DOMAIN,cdn.openaimerge.com
+
+  # Cloudflare
+  # > AI Gateway
+  - DOMAIN,gateway.ai.cloudflare.com
+
+  # Google
+  # Google AI Studio
+  # > AI Studio
+  - DOMAIN-SUFFIX,generativeai.google
+  - DOMAIN-SUFFIX,makersuite.google.com
+  - DOMAIN,aistudio.google.com
+  - DOMAIN,alkalicore-pa.clients6.google.com
+  - DOMAIN,alkalimakersuite-pa.clients6.google.com
+  # > Colab
+  - DOMAIN-SUFFIX,colab.dev
+  - DOMAIN,colab.new
+  # > DeepMind
+  - DOMAIN-SUFFIX,deepmind.com
+  - DOMAIN-SUFFIX,deepmind.google
+  # > Gemini
+  - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
+  - DOMAIN-SUFFIX,geller-pa.googleapis.com
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com
+  - DOMAIN,ai.google.dev
+  - DOMAIN,bard.google.com
+  - DOMAIN,gemini.google.com
+  - DOMAIN,robinfrontend-pa.googleapis.com
+  # > NotebookLM
+  - DOMAIN-KEYWORD,notebooklm.google
+  # > Search Labs
+  - DOMAIN-KEYWORD,labs.google
+
+  # Google 补充
+  - DOMAIN,aida.googleapis.com
+
+  # JetBrains AI
+  # https://youtrack.jetbrains.com/articles/SUPPORT-A-297/How-to-allow-access-to-JetBrains-AI-Assistant-Junie-in-the-company-network-firewall-proxy
+  - DOMAIN-SUFFIX,grazie.ai
+  - DOMAIN-SUFFIX,grazie.aws.intellij.net
+  - DOMAIN-SUFFIX,jetbrains.ai
+  - DOMAIN,api.jetbrains.cloud
+  - DOMAIN,cdn.agentclientprotocol.com
+  - DOMAIN,frameworks.jetbrains.com
+
+  # Meta AI
+  # https://muse.ai/
+  - DOMAIN-WILDCARD,scontent-*.xx.fbcdn.net
+  - DOMAIN-SUFFIX,ecto1usercontent.com
+  - DOMAIN-SUFFIX,metaaiusercontent.com
+  - DOMAIN-SUFFIX,metaaivm.com
+  - DOMAIN-SUFFIX,meta.ai
+  - DOMAIN-SUFFIX,muse.ai
+  - DOMAIN,auth.meta.com
+  - DOMAIN,imagine.meta.com
+  - DOMAIN,graph.facebook.com
+
+  # Microsoft
+  # > Copilot
+  - DOMAIN,copilot.microsoft.com
+  - DOMAIN,sydney.bing.com
+  - DOMAIN,www.bing.com
+  # > GitHub Copilot
+  # https://docs.github.com/en/copilot/reference/copilot-allowlist-reference
+  - DOMAIN-SUFFIX,githubcopilot.com
+  - DOMAIN,copilot-proxy.githubusercontent.com
+  - DOMAIN,copilot-telemetry.githubusercontent.com
+  - DOMAIN,origin-tracker.githubusercontent.com
+
+  # NVIDIA
+  # > Groq
+  - DOMAIN-SUFFIX,groq.com
+
+  # Perplexity
+  - DOMAIN-SUFFIX,perplexity.ai
+  - DOMAIN-SUFFIX,pplx.ai
+  - DOMAIN,pplx-res.cloudinary.com
+
+  # xAI
+  # xAI by SpaceXSI
+  # https://cursor.com/docs/enterprise/network-configuration
+  # https://cursor.com/help/troubleshooting/sign-in-domains
+  - DOMAIN-SUFFIX,cursor-cdn.com
+  - DOMAIN-SUFFIX,cursor.com
+  - DOMAIN-SUFFIX,cursor.sh
+  - DOMAIN-SUFFIX,cursorapi.com
+  - DOMAIN-SUFFIX,cursorvm.com
+  - DOMAIN-SUFFIX,grok.com
+  - DOMAIN-SUFFIX,grokipedia.com
+  - DOMAIN-SUFFIX,grokusercontent.com
+  - DOMAIN-SUFFIX,x.ai
+  - DOMAIN,accounts.spacex.ai
+  - DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
+
+  # Canva
+  # > Affinity
+  - DOMAIN,d3ssuo6fbvr.cloudfront.net
