@@ -1,0 +1,179 @@
+# 图标：IPPure / selfh.st
+# 分类及兼容参数默认值由同名 .sgmodule 同步；Stash 覆写图标使用 IPPure。
+# 与 Surge 共用 ip-security.js，首页聚合卡片与三张独立折叠卡片并存。
+# 卡片间隔按 Surge 的 panel_interval 默认值同步为整数，默认 600 秒；首次检测只记录通知基线。
+# 通知展示本地/出口 IP、地区、运营商和风险，排版与 Surge 一致。
+# 本地卡片显示直连公网 IP；首页及 IP 风险系数卡按风险值动态变色，六档等级与 Surge 一致。
+# lang 默认 zh-Hans，可选 zh-Hant / en；界面文字与 auto 默认地理来源随语言切换。
+# 本地 auto 仅对中国大陆 IP 使用本地地区来源，其余地址按 remote_geoapi 查询。
+# local_geoapi / remote_geoapi 默认 auto，显式指定来源优先，失败后尝试其余来源；运营商优先 ipinfo。
+# 首页补充 DNS 解析器与 rDNS；DNS 查询等待 1.5 秒，无脚本计时器时由客户端按 2 秒超时处理。rDNS 复用运营商查询。
+# 免密钥数据源、打码、旗帜参数取 Surge 默认值；Stash 不使用 IPQS/MaxMind，凭据不随源文件同步。
+# 风险评分及 IP 类型仅取自 IPPure /v1/info，保留同一 IP 的有效缓存。
+# notify 默认值用于定时任务，卡片保持关闭通知；event_delay 和点击切换打码仅适用于 Surge。
+# Stash 可选 local_geoapi=auto/bilibili/baidu/ipsb；remote_geoapi=auto/ipapi-zh/ipapi/ipinfo/ippure。
+# 首页聚合卡片需客户端支持首页 Tile；通知独立于卡片。
+# 支持覆写参数的客户端可调整地区数据源、打码和通知；设备上的选择独立于同步的默认值。
+# 卡片 interval 保持整数，以兼容不会展开覆写参数的客户端，不在参数表单中提供。
+# 本机 API 默认关闭。需在“外部访问”启用控制接口并填写实际地址/密钥；仅首页和通知调用。
+# API 显示的是出口探测域名的规则预测，不代表其他服务线路；接口不支持或失败则省略相关信息。
+# 卡片与通知日志统一收集到 hotkids-ip-security.log，最多延迟一分钟。
+name: 'IP Security Tiles'
+desc: 首页 IP 信息卡与出口、本地、IP 风险系数折叠卡片，支持定时通知 IP 变化；默认简体中文，可选繁体、英文，地区源默认 auto 随语言选择
+category: 'HotKids'
+icon: 'https://ippure.com/logo.png'
+arguments-version: 1
+arguments:
+  lang:
+    type: select
+    title: 显示语言（lang）
+    description: 默认 zh-Hans（简体中文），可选 zh-Hant（繁體中文）或 en（English）。默认数据源由本地 IP 所在地区和显示语言决定。繁体界面会转换自动来源的地名，手动来源的地名及运营商名称保留原文。
+    default: zh-Hans
+    options:
+    - value: zh-Hans
+      label: 简体中文
+    - value: zh-Hant
+      label: 繁體中文
+    - value: en
+      label: English
+  local_geoapi:
+    type: select
+    title: 本地地区首选（local_geoapi）
+    description: 默认 auto。中国大陆 IP 在中文界面依次使用 bilibili、baidu 和 ipsb，英文界面依次使用 ipsb、bilibili 和 baidu。港澳台、海外及无法确认属于中国大陆的地址按 remote_geoapi 查询本地 IP。手动指定来源优先，失败后尝试其余来源。
+    default: auto
+    options:
+    - value: auto
+      label: 自动，按地区和语言
+    - value: bilibili
+      label: bilibili
+    - value: baidu
+      label: baidu
+    - value: ipsb
+      label: ipsb
+  remote_geoapi:
+    type: select
+    title: 出口地区首选（remote_geoapi）
+    description: 默认 auto：zh-Hans / zh-Hant 首选 ipapi-zh，en 首选 ipapi；显式来源优先保留，失败后尝试其余来源。ipapi-zh/ipapi 为同一接口的简体中文/英文，使用 HTTP；仅 auto 地名在繁体显示时转换。ipinfo 保留来源地名，IPPure 为额外可选源；运营商优先 ipinfo。
+    default: auto
+    options:
+    - value: auto
+      label: 自动，随语言
+    - value: ipapi-zh
+      label: ipapi-zh
+    - value: ipapi
+      label: ipapi
+    - value: ipinfo
+      label: ipinfo
+    - value: ippure
+      label: ippure
+  mask_ip:
+    type: select
+    title: IP 打码（mask_ip）
+    description: 0 关闭，1 部分打码，2 全部隐藏。部分打码时 rDNS 仅显示域名后缀，完全隐藏时省略 rDNS 行。打码设置适用于卡面和通知。点击本地 IP 卡时，IPPure 链接始终包含完整的本地公网 IP。
+    default: '0'
+    options:
+    - value: '0'
+      label: 关闭
+    - value: '1'
+      label: 部分打码
+    - value: '2'
+      label: 全部隐藏
+  tw_flag:
+    type: select
+    title: 台湾地区旗帜（tw_flag）
+    description: cn 显示 🇨🇳，tw 显示 🇹🇼。
+    default: cn
+    options:
+    - value: cn
+      label: 🇨🇳
+    - value: tw
+      label: 🇹🇼
+  notify:
+    type: switch
+    title: IP 变化通知（notify）
+    description: 每 10 分钟检查本地/出口 IP，变化时通知；首次只记录。Stash 使用定时检查，不使用 Surge 的网络变化事件延迟。独立卡片不触发通知。
+    default: true
+  stash_api:
+    type: switch
+    title: 显示本机 API 信息
+    default: false
+    description: 可选：显示出口探测域名的规则预测和本机累计流量。需在 Stash 启用外部控制，仅用于首页和通知。
+  stash_api_url:
+    type: input
+    title: 本机 API 地址
+    default: http://127.0.0.1:9090
+    description: 按客户端控制端口填写，仅接受 127.0.0.1、localhost 或 [::1]。
+  stash_api_secret:
+    type: input
+    title: 本机 API 密钥
+    default: ''
+    description: 填写 Stash 控制接口密钥；留空则不调用 API。不是第三方服务 API Key。
+tiles:
+  - name: hotkids-ip-security-summary
+    interval: 600
+    title: 'IP 信息卡'
+    url: 'https://ippure.com'
+    content: 'Loading...'
+    icon: 'https://ippure.com/logo.png'
+    backgroundColor: '#9E9E9E'
+    collapsed: false
+    argument: 'tile=summary&mode=home&notify=false&log=shared&local_geoapi=auto&remote_geoapi=auto&mask_ip=0&tw_flag=cn&lang=zh-Hans&stash_options={"lang":${args.lang|json},"local_geoapi":${args.local_geoapi|json},"remote_geoapi":${args.remote_geoapi|json},"mask_ip":${args.mask_ip|json},"tw_flag":${args.tw_flag|json},"stash_api":${args.stash_api|json},"stash_api_url":${args.stash_api_url|json},"stash_api_secret":${args.stash_api_secret|json}}'
+  - name: hotkids-ip-security-outbound
+    interval: 600
+    title: '出口 IP'
+    url: 'https://ippure.com'
+    content: 'Loading...'
+    icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/drasl-light.png'
+    backgroundColor: '#9E9E9E'
+    collapsed: true
+    argument: 'tile=outbound&mode=collapsed&notify=false&log=shared&local_geoapi=auto&remote_geoapi=auto&mask_ip=0&tw_flag=cn&lang=zh-Hans&stash_options={"lang":${args.lang|json},"local_geoapi":${args.local_geoapi|json},"remote_geoapi":${args.remote_geoapi|json},"mask_ip":${args.mask_ip|json},"tw_flag":${args.tw_flag|json}}'
+  - name: hotkids-ip-security-local
+    interval: 600
+    title: '本地 IP'
+    url: 'https://ippure.com'
+    content: 'Loading...'
+    icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/target-light.png'
+    backgroundColor: '#9E9E9E'
+    collapsed: true
+    argument: 'tile=local&mode=collapsed&notify=false&log=shared&local_geoapi=auto&remote_geoapi=auto&mask_ip=0&tw_flag=cn&lang=zh-Hans&stash_options={"lang":${args.lang|json},"local_geoapi":${args.local_geoapi|json},"remote_geoapi":${args.remote_geoapi|json},"mask_ip":${args.mask_ip|json},"tw_flag":${args.tw_flag|json}}'
+  - name: hotkids-ip-security-risk
+    interval: 600
+    title: 'IP 风险系数'
+    url: 'https://ippure.com'
+    content: 'Loading...'
+    icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/adguard-home-central-manager-light.png'
+    backgroundColor: '#9E9E9E'
+    collapsed: true
+    argument: 'tile=risk&mode=collapsed&notify=false&log=shared&local_geoapi=auto&remote_geoapi=auto&mask_ip=0&tw_flag=cn&lang=zh-Hans&stash_options={"lang":${args.lang|json},"local_geoapi":${args.local_geoapi|json},"remote_geoapi":${args.remote_geoapi|json},"mask_ip":${args.mask_ip|json},"tw_flag":${args.tw_flag|json}}'
+
+# 通知使用日常分流，不受长按测试节点影响；需要 Stash 保持连接。
+cron:
+  script:
+    - name: hotkids-ip-security
+      cron: '* * * * *'
+      timeout: 5
+      argument: 'task=logs'
+    - name: hotkids-ip-security-notify
+      cron: '*/10 * * * *'
+      timeout: 25
+      argument: 'task=monitor&notify=true&log=shared&local_geoapi=auto&remote_geoapi=auto&mask_ip=0&tw_flag=cn&lang=zh-Hans&stash_options={"lang":${args.lang|json},"local_geoapi":${args.local_geoapi|json},"remote_geoapi":${args.remote_geoapi|json},"mask_ip":${args.mask_ip|json},"tw_flag":${args.tw_flag|json},"notify":${args.notify|json},"stash_api":${args.stash_api|json},"stash_api_url":${args.stash_api_url|json},"stash_api_secret":${args.stash_api_secret|json}}'
+
+script-providers:
+  hotkids-ip-security:
+    url: https://raw.githubusercontent.com/HotKids/Rules/refs/heads/master/Surge/Module/Scripts/ip-security.js
+    interval: 86400
+  hotkids-ip-security-summary:
+    url: https://raw.githubusercontent.com/HotKids/Rules/refs/heads/master/Surge/Module/Scripts/ip-security.js
+    interval: 86400
+  hotkids-ip-security-outbound:
+    url: https://raw.githubusercontent.com/HotKids/Rules/refs/heads/master/Surge/Module/Scripts/ip-security.js
+    interval: 86400
+  hotkids-ip-security-local:
+    url: https://raw.githubusercontent.com/HotKids/Rules/refs/heads/master/Surge/Module/Scripts/ip-security.js
+    interval: 86400
+  hotkids-ip-security-risk:
+    url: https://raw.githubusercontent.com/HotKids/Rules/refs/heads/master/Surge/Module/Scripts/ip-security.js
+    interval: 86400
+  hotkids-ip-security-notify:
+    url: https://raw.githubusercontent.com/HotKids/Rules/refs/heads/master/Surge/Module/Scripts/ip-security.js
+    interval: 86400
