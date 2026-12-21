@@ -1,0 +1,207 @@
+## GenAI
+# Apple Intelligence
+# https://support.apple.com/zh-cn/101555
+# 搜索服务，包括 Siri、聚焦、查询、Safari 浏览器、新闻、信息和音乐
+DOMAIN-SUFFIX,smoot.apple.com,GenAI
+# Apple 智能扩展
+DOMAIN,apple-relay.apple.com,GenAI
+# 私有云计算
+DOMAIN,apple-relay.cloudflare.com,GenAI
+DOMAIN,apple-relay.fastly-edge.com,GenAI
+DOMAIN,cp4.cloudflare.com,GenAI
+# Siri 和听写请求
+DOMAIN,guzzoni.apple.com,GenAI
+# Apple 定位与系统服务域名
+DOMAIN,gspe1-ssl.ls.apple.com,GenAI
+# CloudKit 内容，包括 XProtect 更新和语音控制资源
+DOMAIN-SUFFIX,gateway.icloud.com,GenAI
+
+# Anthropic
+# > Claude
+# https://code.claude.com/docs/en/network-config
+# https://code.claude.com/docs/en/desktop
+# 核心域名（DOMAIN-SUFFIX 已覆盖所有 *.anthropic.com 子域名）
+DOMAIN-SUFFIX,ant.dev,GenAI
+DOMAIN-SUFFIX,antspace.dev,GenAI
+DOMAIN-SUFFIX,anthropic.com,GenAI
+DOMAIN-SUFFIX,anthropic.team,GenAI
+DOMAIN-SUFFIX,claude.ai,GenAI
+DOMAIN-SUFFIX,claude.app,GenAI
+DOMAIN-SUFFIX,claude.com,GenAI
+DOMAIN-SUFFIX,claude.dev,GenAI
+DOMAIN-SUFFIX,claude.new,GenAI
+DOMAIN-SUFFIX,claude.site,GenAI
+DOMAIN-SUFFIX,clau.de,GenAI
+DOMAIN-SUFFIX,claudepages.dev,GenAI
+DOMAIN-SUFFIX,claudestudio.com,GenAI
+DOMAIN-SUFFIX,claudeacademy.com,GenAI
+DOMAIN-SUFFIX,claudemcpclient.com,GenAI
+DOMAIN-SUFFIX,claudemcpcontent.com,GenAI
+DOMAIN-SUFFIX,claudeusercontent.com,GenAI
+
+# CDN 和静态资源
+DOMAIN,servd-anthropic-website.b-cdn.net,GenAI
+DOMAIN,anthropic.com.cdn.cloudflare.net,GenAI
+
+# 认证 / 内容
+DOMAIN-SUFFIX,hcaptcha.com,GenAI
+DOMAIN-SUFFIX,withpersona.com,GenAI
+DOMAIN,anthropic.auth0.com,GenAI
+DOMAIN,anthropic-com.ghost.io,GenAI
+
+# 实时语音
+DOMAIN-SUFFIX,livekit.cloud,GenAI
+
+# 监控和遥测
+DOMAIN-SUFFIX,segment.com,GenAI
+DOMAIN-SUFFIX,segment.io,GenAI
+DOMAIN-SUFFIX,sentry.io,GenAI
+DOMAIN-SUFFIX,statsigapi.net,GenAI
+DOMAIN,browser-intake-us5-datadoghq.com,GenAI
+DOMAIN-KEYWORD,datadog,GenAI
+DOMAIN-KEYWORD,sift,GenAI
+
+# 客服 / 第三方 widget
+DOMAIN-SUFFIX,customer.io,GenAI
+DOMAIN-SUFFIX,intercom.io,GenAI
+DOMAIN-SUFFIX,intercomcdn.com,GenAI
+DOMAIN,cdn.usefathom.com,GenAI
+
+# IP 段 / ASN 兜底
+# https://platform.claude.com/docs/en/api/ip-addresses
+IP-CIDR,153.61.224.0/22,GenAI,no-resolve
+IP-CIDR,160.79.104.0/23,GenAI,no-resolve
+IP6-CIDR,2607:6bc0::/48,GenAI,no-resolve
+IP-ASN,399358,GenAI,no-resolve
+
+# 兜底规则（geosite + keyword 通配）
+# 除了上面的具体规则，还可以加上以下基于分类和关键词的通配兜底规则，进一步提高漏配域名时的覆盖率：
+# geosite:anthropic
+# keyword:datadog
+# keyword:sentry
+# keyword:sift
+# geosite:category-ntp
+
+# OpenAI
+# > ChatGPT
+# https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps
+DOMAIN,chatgpt.livekit.cloud,GenAI
+DOMAIN,host.livekit.cloud,GenAI
+DOMAIN,turn.livekit.cloud,GenAI
+DOMAIN-SUFFIX,chat.com,GenAI
+DOMAIN-SUFFIX,chatgpt.com,GenAI
+DOMAIN-SUFFIX,livekit.cloud,GenAI
+DOMAIN-SUFFIX,oaistatic.com,GenAI
+DOMAIN-SUFFIX,oaiusercontent.com,GenAI
+DOMAIN-SUFFIX,openai.com,GenAI
+DOMAIN-SUFFIX,sora.com,GenAI
+DOMAIN,api.statsig.com,GenAI
+DOMAIN,api-iam.intercom.io,GenAI
+DOMAIN,challenges.cloudflare.com,GenAI
+DOMAIN,o33249.ingest.sentry.io,GenAI
+DOMAIN,openai.com.cdn.cloudflare.net,GenAI
+DOMAIN,openaiapi-site.azureedge.net,GenAI
+DOMAIN,production-openaicom-storage.azureedge.net,GenAI
+DOMAIN,openaicomproductionae4b.blob.core.windows.net,GenAI
+DOMAIN-KEYWORD,openaiapi,GenAI
+DOMAIN-KEYWORD,openaicom,GenAI
+
+# OpenAI 补充
+DOMAIN-SUFFIX,oaistatsig.com,GenAI
+DOMAIN,cdn.openaimerge.com,GenAI
+
+# Cloudflare
+# > AI Gateway
+DOMAIN,gateway.ai.cloudflare.com,GenAI
+
+# Google
+# Google AI Studio
+# > AI Studio
+DOMAIN-SUFFIX,generativeai.google,GenAI
+DOMAIN-SUFFIX,makersuite.google.com,GenAI
+DOMAIN,aistudio.google.com,GenAI
+DOMAIN,alkalicore-pa.clients6.google.com,GenAI
+DOMAIN,alkalimakersuite-pa.clients6.google.com,GenAI
+# > Colab
+DOMAIN-SUFFIX,colab.dev,GenAI
+DOMAIN,colab.new,GenAI
+# > DeepMind
+DOMAIN-SUFFIX,deepmind.com,GenAI
+DOMAIN-SUFFIX,deepmind.google,GenAI
+# > Gemini
+DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,GenAI
+DOMAIN-SUFFIX,geller-pa.googleapis.com,GenAI
+DOMAIN-SUFFIX,generativelanguage.googleapis.com,GenAI
+DOMAIN,ai.google.dev,GenAI
+DOMAIN,bard.google.com,GenAI
+DOMAIN,gemini.google.com,GenAI
+DOMAIN,robinfrontend-pa.googleapis.com,GenAI
+# > NotebookLM
+DOMAIN-KEYWORD,notebooklm.google,GenAI
+# > Search Labs
+DOMAIN-KEYWORD,labs.google,GenAI
+
+# Google 补充
+DOMAIN,aida.googleapis.com,GenAI
+
+# JetBrains AI
+# https://youtrack.jetbrains.com/articles/SUPPORT-A-297/How-to-allow-access-to-JetBrains-AI-Assistant-Junie-in-the-company-network-firewall-proxy
+DOMAIN-SUFFIX,grazie.ai,GenAI
+DOMAIN-SUFFIX,grazie.aws.intellij.net,GenAI
+DOMAIN-SUFFIX,jetbrains.ai,GenAI
+DOMAIN,api.jetbrains.cloud,GenAI
+DOMAIN,cdn.agentclientprotocol.com,GenAI
+DOMAIN,frameworks.jetbrains.com,GenAI
+
+# Meta AI
+# https://muse.ai/
+DOMAIN-WILDCARD,scontent-*.xx.fbcdn.net,GenAI
+DOMAIN-SUFFIX,ecto1usercontent.com,GenAI
+DOMAIN-SUFFIX,metaaiusercontent.com,GenAI
+DOMAIN-SUFFIX,metaaivm.com,GenAI
+DOMAIN-SUFFIX,meta.ai,GenAI
+DOMAIN-SUFFIX,muse.ai,GenAI
+DOMAIN,auth.meta.com,GenAI
+DOMAIN,imagine.meta.com,GenAI
+DOMAIN,graph.facebook.com,GenAI
+
+# Microsoft
+# > Copilot
+DOMAIN,copilot.microsoft.com,GenAI
+DOMAIN,sydney.bing.com,GenAI
+DOMAIN,www.bing.com,GenAI
+# > GitHub Copilot
+# https://docs.github.com/en/copilot/reference/copilot-allowlist-reference
+DOMAIN-SUFFIX,githubcopilot.com,GenAI
+DOMAIN,copilot-proxy.githubusercontent.com,GenAI
+DOMAIN,copilot-telemetry.githubusercontent.com,GenAI
+DOMAIN,origin-tracker.githubusercontent.com,GenAI
+
+# NVIDIA
+# > Groq
+DOMAIN-SUFFIX,groq.com,GenAI
+
+# Perplexity
+DOMAIN-SUFFIX,perplexity.ai,GenAI
+DOMAIN-SUFFIX,pplx.ai,GenAI
+DOMAIN,pplx-res.cloudinary.com,GenAI
+
+# xAI
+# xAI by SpaceXSI
+# https://cursor.com/docs/enterprise/network-configuration
+# https://cursor.com/help/troubleshooting/sign-in-domains
+DOMAIN-SUFFIX,cursor-cdn.com,GenAI
+DOMAIN-SUFFIX,cursor.com,GenAI
+DOMAIN-SUFFIX,cursor.sh,GenAI
+DOMAIN-SUFFIX,cursorapi.com,GenAI
+DOMAIN-SUFFIX,cursorvm.com,GenAI
+DOMAIN-SUFFIX,grok.com,GenAI
+DOMAIN-SUFFIX,grokipedia.com,GenAI
+DOMAIN-SUFFIX,grokusercontent.com,GenAI
+DOMAIN-SUFFIX,x.ai,GenAI
+DOMAIN,accounts.spacex.ai,GenAI
+DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com,GenAI
+
+# Canva
+# > Affinity
+DOMAIN,d3ssuo6fbvr.cloudfront.net,GenAI
