@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "imap.vodafone.de",
+        "smtp.vodafone.de"
+      ]
+    },
+    {
+      "domain_suffix": [
+        "fastmail.com",
+        "gmail.com",
+        "googlemail.com",
+        "hotmail.com",
+        "live.com",
+        "mail.infomaniak.com",
+        "mail.me.com",
+        "mail.yahoo.com",
+        "outlook.com",
+        "vodafonemail.de"
+      ]
+    },
+    {
+      "process_name": [
+        "com.readdle.spark"
+      ]
+    },
+    {
+      "process_path_regex": [
+        "(^|[/\\\\])[^/\\\\]*spark$"
+      ]
+    }
+  ]
+}
